@@ -4,7 +4,7 @@ ThreatLens uses a Node.js + Express backend (`server.ts`) to keep all external A
 
 ## Environment Variables
 
-Set these variables in your server environment or AI Studio **Settings > Secrets** panel:
+Set these variables in your server environment, Vercel **Project Settings > Environment Variables**, or AI Studio **Settings > Secrets** panel:
 
 ```env
 VIRUSTOTAL_API_KEY=your_api_key_here

@@ -3,6 +3,7 @@ import express, { NextFunction, Request, Response } from 'express';
 import multer from 'multer';
 import net from 'node:net';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { GoogleGenAI } from '@google/genai';
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -512,7 +513,7 @@ const upload = multer({
   limits: { fileSize: MAX_UPLOAD_BYTES },
 });
 
-async function startServer() {
+export async function createApp() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
 
@@ -1097,9 +1098,17 @@ async function startServer() {
     }
   );
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`ThreatLens server listening on http://0.0.0.0:${PORT}`);
-  });
+  return app;
 }
 
-void startServer();
+const isMainModule =
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+
+if (isMainModule) {
+  void createApp().then((app) => {
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`ThreatLens server listening on http://0.0.0.0:${PORT}`);
+    });
+  });
+}

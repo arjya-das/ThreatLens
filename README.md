@@ -238,21 +238,25 @@ ThreatLens is deployed using Vercel.
 
 1.  Fork or clone this repository.
 2.  Import the repository into Vercel.
-3.  Configure the required environment variables.
-4.  Ensure serverless API routes are configured correctly.
-5.  Deploy the application.
+3.  In **Project Settings → Environment Variables**, add:
 
-For a standard Vite frontend:
+    - `VIRUSTOTAL_API_KEY` — your VirusTotal API key
+    - `GEMINI_API_KEY` — your Google Gemini API key
 
-  Setting            Value
-  ------------------ -----------------
-  Framework          Vite
-  Build Command      `npm run build`
-  Output Directory   `dist`
-  Install Command    `npm install`
+    Use these exact names; the server reads them from `process.env` and
+    never exposes them to the browser. Enable the variables for the
+    environments you deploy (Production, Preview, and/or Development),
+    then redeploy after adding or changing them.
+4.  Keep Vercel's detected **Vite** framework and the repository's
+    `vercel.json` build settings (`npm run build`, output directory
+    `dist`).
+5.  Deploy. The `api/[...path].ts` function forwards `/api/*` requests
+    to the existing Express routes.
 
-The backend API routes must also be deployed and configured. Deploying
-only the frontend does not provide server-side API functionality.
+Vercel's function request-body limit is lower than the backend's
+32 MB VirusTotal upload limit, so large file uploads may be rejected
+before they reach the app. Other VirusTotal and Gemini API routes use the
+same server-side keys and configuration as local deployment.
 
 ------------------------------------------------------------------------
 
