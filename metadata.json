@@ -1,0 +1,6 @@
+{
+  "name": "CyberShield – AI Powered Cybersecurity Protection Platform",
+  "description": "All-in-one cybersecurity platform to inspect suspicious messages, evaluate phishing URLs, test password strength, hash files locally, review network posture, and build security awareness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
